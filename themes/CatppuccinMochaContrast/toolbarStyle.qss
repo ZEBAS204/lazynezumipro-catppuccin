@@ -1,0 +1,189 @@
+<variables>
+// Catppuccin Mocha Contrast for LNP's toolbar. Min LNP version: 23.10.19.1942
+
+// Common toolbar images are loaded from the internal resource (:/), and the theme-specific images are loaded from the user data folder (~/)
+@themeImages@	= ~/themes/CatppuccinMochaContrast
+@toolbarImages@ = :/images/toolbar
+
+@windowBorder@	= #08080e
+@borderDark@	= #08080e
+@borderLight@	= #5c5f75
+@buttonBorder@	= #08080e
+@separator@		= #1d1d2c
+@background@	= #3c3e51
+@text@			= #cdd6f4
+
+// Highlight color
+@highlight@		= #715e8c
+@highlightDark@ = #4e4163
+
+// Button gradients
+@buttonHoverGradient@ = QLinearGradient(x1:0, y1:0, x2:0, y2:1, stop: 0 #4e5064, stop: 0.5 #2c2c3e, stop: 1 #242435)
+@buttonPressedGradient@ = QLinearGradient(x1:0, y1:0, x2:0, y2:1, stop: 0 #14141f, stop: 0.5 #1b1b2a, stop: 1 #1d1d2d)
+@buttonHueSat@ = 300,100
+
+</variables>
+
+QFrame
+{
+	background-color: @separator@;
+	margin: 2px;
+}
+QWidget#widgetTopBar
+{
+	border: 1px solid @windowBorder@;
+}
+QWidget#widgetTopBar[orient='horizontal']
+{
+	background-color: QLinearGradient(x1:0, y1:0, x2:1, y2:0, stop: 0 #606379, stop: 0.11 #242435, stop: 0.5 #1d1d2d, stop: 1 #151520);
+	border-right-color: @borderDark@;
+}
+QWidget#widgetTopBar[orient='vertical']
+{
+	background-color: QLinearGradient(x1:0, y1:0, x2:0, y2:1, stop: 0 #606379, stop: 0.11 #242435, stop: 0.5 #1d1d2d, stop: 1 #151520);
+	border-bottom-color: @borderDark@;
+}
+QWidget#widgetFrame
+{
+	background-color: @background@;
+	border: 1px solid @windowBorder@;
+}
+QWidget#widgetFrame[orient='horizontal']
+{
+	border-left-width: 1px;
+	border-left-color: @borderLight@;
+}
+QWidget#widgetFrame[orient='vertical']
+{
+	border-top-width: 1px;
+	border-top-color: @borderLight@;
+}
+QPushButton[popup='0'],
+QLabel,
+QPushButton#buttonClose,
+QPushButton#buttonLayout
+{
+	background-color: transparent;
+	border-width: 0px;
+	border-radius: 0px;
+	margin: 0px;
+	padding: 0px;
+}
+QPushButton:checked:disabled[popup='0']
+{
+	background-color: transparent;
+}
+QPushButton:pressed[popup='0'],
+QPushButton:checked[popup='0']
+{
+	background-color: @buttonPressedGradient@;
+	border: 1px solid @buttonBorder@;
+	border-radius: 3px;
+}
+QPushButton:hover:!checked[popup='0']
+{
+	background-color: @buttonHoverGradient@;
+	border: 1px solid @buttonBorder@;
+	border-radius: 3px;
+}
+
+QPushButton[popup='0']
+{
+	color: #cdd6f4;
+}
+
+QPushButton#buttonClose:hover { image: url(@toolbarImages@/closeh%1.png); }
+QPushButton#buttonClose:!hover { image: url(@toolbarImages@/close%1.png); }
+
+QPushButton#buttonLayout:hover[layout='0'] { image: url(@toolbarImages@/layout2Ch%1.png); }
+QPushButton#buttonLayout:hover[layout='1'] { image: url(@toolbarImages@/layout1Rh%1.png); }
+QPushButton#buttonLayout:hover[layout='2'] { image: url(@toolbarImages@/layout2Rh%1.png); }
+QPushButton#buttonLayout:hover[layout='3'] { image: url(@toolbarImages@/layout1Ch%1.png); }
+QPushButton#buttonLayout:!hover[layout='0'] { image: url(@toolbarImages@/layout2C%1.png); }
+QPushButton#buttonLayout:!hover[layout='1'] { image: url(@toolbarImages@/layout1R%1.png); }
+QPushButton#buttonLayout:!hover[layout='2'] { image: url(@toolbarImages@/layout2R%1.png); }
+QPushButton#buttonLayout:!hover[layout='3'] { image: url(@toolbarImages@/layout1C%1.png); }
+
+QLabel#labelGrabh { image: url(@toolbarImages@/grabh%1.png); }
+QLabel#labelGrabv { image: url(@toolbarImages@/grabv%1.png); }
+
+QPushButton#buttonClose:hover:!pressed[orient='vertical'],
+QPushButton#buttonClose:hover:pressed[orient='vertical'],
+QPushButton#buttonLayout:hover:!pressed[orient='vertical'],
+QPushButton#buttonLayout:hover:pressed[orient='vertical']
+{
+	border-bottom-color: transparent;
+}
+QPushButton#buttonClose:hover:!pressed[orient='horizontal'],
+QPushButton#buttonClose:hover:pressed[orient='horizontal'],
+QPushButton#buttonLayout:hover:!pressed[orient='horizontal'],
+QPushButton#buttonLayout:hover:pressed[orient='horizontal']
+{
+	border-right-color: transparent;
+}
+QPushButton#buttonClose:hover:!pressed,
+QPushButton#buttonLayout:hover:!pressed
+{
+	background-color: @buttonHoverGradient@;
+	border: 1px solid @windowBorder@;	
+}
+QPushButton#buttonClose:hover:pressed,
+QPushButton#buttonLayout:hover:pressed
+{
+	background-color: transparent;
+	border: 1px solid @windowBorder@;
+}
+QPushButton#buttonEnable
+{
+	padding: 0px;
+	padding-top: 2px;
+	margin: 0px;
+	border: 0px solid #08080e;
+	background-color: transparent;
+	image: url(@themeImages@/power.png);
+}
+QPushButton#buttonEnable:hover
+{
+	padding: 0px;
+	padding-top: 2px;
+	margin: 0px;
+	border: 0px solid #08080e;
+	background-color: transparent;
+	image: url(@themeImages@/power_hover.png);
+}
+QPushButton#buttonEnable:checked,
+QPushButton#buttonEnable:pressed
+{
+	padding: 0px;
+	padding-top: 2px;
+	margin: 0px;
+	border: 0px solid #08080e;
+	background-color: transparent;
+	image: url(@themeImages@/power_pressed.png);
+}
+/* preset list popups */
+QWidget[lnp_toolbar_group='true']
+{
+	background-color: @background@;
+	color: @text@;
+	margin: 0px;
+	border: 1px solid @windowBorder@;
+}
+QPushButton[popup='1']
+{
+	background-color: transparent;
+	border-width: 0px;
+	border-radius: 0;
+	margin: 0px;
+	padding: 0.0em 0.35em 0.0em 0.15em;
+	text-align: left;
+}
+QPushButton:checked[popup='1']
+{
+	background-color: @highlightDark@;
+}
+QPushButton:pressed[popup='1'],
+QPushButton:hover[popup='1']
+{
+	background-color: @highlight@;
+}
